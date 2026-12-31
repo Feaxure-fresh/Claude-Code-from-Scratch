@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tifa-code"
+version = "0.1.0"
+description = "A nano Claude Code implementation in Python"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.76.0",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "prompt_toolkit>=3.0.0",
+]
+
+[project.scripts]
+# Registers the `tifa` shell command after `pip install -e .`
+# Reference: Claude Code uses a similar entry-point declared in its package.json.
+tifa = "tifa.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tifa*"]

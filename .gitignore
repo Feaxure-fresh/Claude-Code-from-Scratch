@@ -1,0 +1,46 @@
+# ── Secrets & local config — NEVER commit ────────────────────────────────────
+.env
+*.env
+.env.local
+.env.*.local
+
+# ── Python build artefacts ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Editable install pointer (created by pip install -e .)
+*.pth
+
+# ── Tests & coverage ──────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ── Editors & OS ─────────────────────────────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Tifa runtime data (transcripts, paste cache) ──────────────────────────────
+# These live under ~/.tifa/ by default, but guard the repo copy too.
+.tifa/
+
+# ── Files in this workspace that are NOT part of tifa-code ───────────────────
+reference/
+learn-claude-code/
+tests/
+*.pdf
+tifa_code_completion.md
+tifa_code_revamp.md
+.claude/

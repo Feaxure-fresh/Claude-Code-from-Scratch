@@ -11,7 +11,7 @@ Title: Build Claude Code From Scratch
 > [!NOTE]
 > 这是我用 Python 学习编程助手工作原理的笔记。文中的实现细节和阈值对应学习时参考的版本，示例输出用于说明执行过程。
 
-本篇内容以 Tifa-code 为载体，逐节拆解 Claude Code 的 Harness 工程，每节新增一个机制。这里保留分步实现的代码片段和运行记录。
+本篇内容以 Tifa-code 为载体，逐节拆解 Claude Code 的 Harness 工程，每节新增一个机制。正文保留分步实现的代码片段和运行记录，完整实现见 [tifa/](tifa/)，安装与使用见 [运行指南](TIFA.md)。
 
 那么你肯定会问，什么是 Tifa-code？Tifa-code 是我基于对 Claude Code 的拆解从零开始构建的一个 Agent CLI，其主要目的是逆向工程学习 Claude Code，让我们能够更深入地理解 Harness，做一个更好的 “Harness 工程师”，其本身功能的强大与否并不是我们关心的内容。
 
@@ -23,7 +23,7 @@ Tifa-code 是 Claude Code 的 nano 版——保留核心逻辑，删除生产级
 
 [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)（章节设计）
 
-Claude Code 源码（原文核心参考，未附源码镜像）
+[Claude Code 源码](https://github.com/yasasbanukaofficial/claude-code)（第三方镜像，原文核心参考）
 
 Claude code 基于 TypeScript 实现，为了学习的方便 Tifa-code 将使用 Python 替换。
 
@@ -1082,7 +1082,7 @@ Frontmatter 关键字段：
 
 [如何写出好的 Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-%E5%A6%82%E4%BD%95%E5%86%99%E5%87%BA%E5%A5%BD%E7%9A%84Skill.md)
 
-该教程提出，codex 的 skill-creator 是一个"创建 skill 的 skill"，它自己就是一份关于"如何给 AI 写指令"的最佳实践（https://github.com/openai/skills/blob/main/skills/.system/skill-creator/SKILL.md）。我阅读后总结了以下几点：
+该教程提出，codex 的 [skill-creator](https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/skills/src/assets/samples/skill-creator/SKILL.md) 是一个"创建 skill 的 skill"，它自己就是一份关于"如何给 AI 写指令"的最佳实践。我阅读后总结了以下几点：
 
 1）简洁是关键：这是 skill-creator 提出构建 skill 的第一原则。LLM 已经非常聪明了，每一句话都要值得它占用的 token。保持 SKILL.md 简洁（建议 500 行以内）。AI 的上下文窗口就像一张工作台，工作台就这么大，你占得越多，留给其他东西的空间就越少。
 
